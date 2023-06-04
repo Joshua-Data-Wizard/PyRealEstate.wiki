@@ -1,0 +1,70 @@
+# This Page documents the functions that are available in pyRealEstate to evaluate an AVM's ( Automated Valuation Models Performance) 
+
+***
+
+## weighted_Mean_Sale_Ratio(x,y) 
+This function returns the weighted mean sales ratio where 
+<br>
+<br>
+### Arguments
+x - the appraised parcel values
+<br>
+y - the parcel sales 
+<br>
+<br>
+example:
+
+```
+import numpy as np 
+from pyRealEstate import RealEstateMetrics
+
+appr = np.array([25500,57000,39000,90000,51000,93000,49500])
+sale = np.array([75000,150000,90000,180000,90000,150000,75000])
+
+RealEstateMetrics.weighted_Mean_Sale(appr,sale)
+```
+
+***
+## COD(x,y)
+COD stands for the coefficient of dispersion and is used to measure horizontal equity in real estate, according to the IAAO in non homogenous areas it is ideal to have this below 15 
+<br>
+<br>
+### Arguments
+x- the appraised parcel values
+<br>
+y- the parcel sales 
+<br>
+<br>
+Example:
+
+ ```
+import numpy as np 
+from pyRealEstate import RealEstateMetrics
+
+appr = np.array([25500,57000,39000,90000,51000,93000,49500])
+sale = np.array([75000,150000,90000,180000,90000,150000,75000])
+
+RealEstateMetrics.COD(appr,sale)
+```
+***
+## PRD(x,y)
+The PRD stands for price Related Differential and is used by the IAAO to measure vertical equity. According to IAAO standards it is ideal to have this metric between .97 and 1.03 
+<br>
+<br>
+### Arguments
+x- the appraised parcel values
+<br>
+y- the parcel sales 
+<br>
+<br>
+Example:
+
+ ```
+import numpy as np 
+from pyRealEstate import RealEstateMetrics
+
+appr = np.array([25500,57000,39000,90000,51000,93000,49500])
+sale = np.array([75000,150000,90000,180000,90000,150000,75000])
+
+RealEstateMetrics.PRD(appr,sale)
+```
