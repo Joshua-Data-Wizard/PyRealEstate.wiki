@@ -185,5 +185,5 @@ from pyRealEstate import RealEstateMetrics
 appr = np.array([25500,57000,39000,90000,51000,93000,49500])
 sale = np.array([75000,150000,90000,180000,90000,150000,75000])
 
-RealEstateMetrics.PRB_Conclusion (sale, appr)
+RealEstateMetrics.DOR_SUMMARY_Statistics(sale, appr)
 ```
