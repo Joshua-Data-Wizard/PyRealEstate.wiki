@@ -12,7 +12,8 @@ sale - the parcel sales
 appr - the appraised parcel values 
 <br>
 <br>
-example:
+
+### Example:
 
 ```
 import numpy as np 
@@ -35,7 +36,8 @@ sale - the parcel sales
 appr - the appraised parcel values 
 <br>
 <br>
-Example:
+
+### Example:
 
  ```
 import numpy as np 
@@ -57,7 +59,8 @@ sale - the parcel sales
 appr - the appraised parcel values 
 <br>
 <br>
-Example:
+
+### Example:
 
  ```
 import numpy as np 
@@ -80,7 +83,8 @@ sale - the parcel sales
 appr - the appraised parcel values 
 <br>
 <br>
-Example:
+
+### Example:
 
  ```
 import numpy as np 
@@ -104,7 +108,8 @@ sale - the parcel sales
 appr - the appraised parcel values 
 <br>
 <br>
-Example:
+
+### Example:
 
  ```
 import numpy as np 
@@ -127,7 +132,8 @@ sale - the parcel sales
 appr - the appraised parcel values 
 <br>
 <br>
-Example:
+
+### Example:
 
  ```
 import numpy as np 
@@ -180,7 +186,8 @@ sale - the parcel sales
 appr - the appraised parcel values 
 <br>
 <br>
-Example:
+
+### Example:
 
  ```
 import numpy as np 
