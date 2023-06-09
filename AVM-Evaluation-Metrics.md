@@ -145,7 +145,9 @@ The PRB stands for Price Related Bias and is used by the IAAO to measure vertica
 
 <br>
 <br>
+
 ### Arguments
+
 sale - the parcel sales 
 <br>
 appr - the appraised parcel values 
@@ -170,7 +172,9 @@ When approving values the DOR considers weighted Mean, COD, PRD and PRB. This fu
 
 <br>
 <br>
+
 ### Arguments
+
 sale - the parcel sales 
 <br>
 appr - the appraised parcel values 
