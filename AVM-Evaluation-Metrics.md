@@ -7,9 +7,9 @@ This function returns the weighted mean sales ratio where
 <br>
 <br>
 ### Arguments
-sale - the parcel sales 
+**sale** - the parcel sales 
 <br>
-appr - the appraised parcel values 
+**appr** - the appraised parcel values 
 <br>
 <br>
 
@@ -31,9 +31,9 @@ COD stands for the coefficient of dispersion and is used to measure horizontal e
 <br>
 <br>
 ### Arguments
-sale - the parcel sales 
+**sale** - the parcel sales 
 <br>
-appr - the appraised parcel values 
+**appr** - the appraised parcel values 
 <br>
 <br>
 
@@ -54,9 +54,9 @@ The PRD stands for Price Related Differential and is used by the IAAO to measure
 <br>
 <br>
 ### Arguments
-sale - the parcel sales 
+**sale** - the parcel sales 
 <br>
-appr - the appraised parcel values 
+**appr** - the appraised parcel values 
 <br>
 <br>
 
@@ -78,9 +78,9 @@ The PRB stands for Price Related Bias and is used by the IAAO to measure vertica
 <br>
 <br>
 ### Arguments
-sale - the parcel sales 
+**sale** - the parcel sales 
 <br>
-appr - the appraised parcel values 
+**appr** - the appraised parcel values 
 <br>
 <br>
 
@@ -103,9 +103,9 @@ The PRB stands for Price Related Bias and is used by the IAAO to measure vertica
 <br>
 <br>
 ### Arguments
-sale - the parcel sales 
+**sale** - the parcel sales 
 <br>
-appr - the appraised parcel values 
+**appr** - the appraised parcel values 
 <br>
 <br>
 
@@ -127,9 +127,9 @@ The PRB stands for Price Related Bias and is used by the IAAO to measure vertica
 <br>
 <br>
 ### Arguments
-sale - the parcel sales 
+**sale** - the parcel sales 
 <br>
-appr - the appraised parcel values 
+**appr** - the appraised parcel values 
 <br>
 <br>
 
@@ -154,9 +154,9 @@ The PRB stands for Price Related Bias and is used by the IAAO to measure vertica
 
 ### Arguments
 
-sale - the parcel sales 
+**sale** - the parcel sales 
 <br>
-appr - the appraised parcel values 
+**appr** - the appraised parcel values 
 <br>
 <br>
 Example:
@@ -181,9 +181,9 @@ When approving values the DOR considers weighted Mean, COD, PRD and PRB. This fu
 
 ### Arguments
 
-sale - the parcel sales 
+**sale** - the parcel sales 
 <br>
-appr - the appraised parcel values 
+**appr** - the appraised parcel values 
 <br>
 <br>
 
