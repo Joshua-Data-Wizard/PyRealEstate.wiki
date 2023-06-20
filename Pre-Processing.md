@@ -7,6 +7,8 @@ This function accepts a pandas data frame and will return a pandas data frame wi
 <br>
 <br>
 
+### Arguments
+
 **df** - pandas data frame
 
 <br>
@@ -35,6 +37,8 @@ If a predictor always has the same value in the data set it will not provide any
 <br>
 <br>
 
+### Arguments
+
 **df** - pandas data frame
 
 <br>
@@ -62,6 +66,8 @@ If a predictor has a unique value for every observation there is a chance the mo
 
 <br>
 <br>
+
+### Arguments
 
 **df** - pandas data frame
 
