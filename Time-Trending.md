@@ -44,9 +44,29 @@ Once a Time trend model has been created by the fit function this function can b
 <br>
 
 
+## to_dict( precision = system , factor_type = decimal.Decmial )
+when setting the price of a comparable property the month the property was sold needs to be adjusted to a specific point in time. This point in time is determined by the assessors office. The method converts the data into a dictionary and thus a comparable is able to have it sales price adjusted easier.
+This method returns a dictionary.
+
+<br>
+<br>
+
+### Arguments
+
+**precision** - (int) this is an optional argument controls how many decimal places the factor generated from time trending is rounded to   
+<br>
+**factor_type** - (type) this is an optional argument controls the type in which the factor is returned 
+
+<br>
+<br>
+
+
+
 ## Example:
 
 ```
+import datetime
+from dateutil import relativedelta
 import numpy as np 
 import pandas as pd
 from pyRealEstate import Time_Trending as RTT
@@ -75,6 +95,24 @@ Trend_Model.Adjustment_Rate_Return()
 
 # getting time adjustments for sales as a pandas data frame 
 Trend_Model.Adjustment_Rate_Return(as_pandas = True)
+
+# Getting a Time Adjusted Sale Price for a specific property 
+
+end_date = datetime.datetime(month=6, day=30, year=2022)
+sale_date = datetime.datetime(month=7, day=6, year=2021)
+
+Sale_Price = 100000
+
+delta = relativedelta.relativedelta(end_date, sale_date)
+months = delta.months + (delta.years * 12)
+
+time_trend_factors = Trend_Model.to_dict( 8, float )
+factor = time_trend_factors[months]
+
+time_adjusted_sale_price = Sale_Price * factor
+
+time_adjusted_sale_price
+
 
 ```
 
@@ -135,7 +173,26 @@ Once a time trend model has been created by the fit function this function can b
 <br>
 <br>
 
+
+## to_dict( precision = system , factor_type = decimal.Decmial )
+when setting the price of a comparable property the month the property was sold needs to be adjusted to a specific point in time. This point in time is determined by the assessors office. The method converts the data into a dictionary and thus a comparable is able to have it sales price adjusted easier. This method returns a dictionary.
+
+<br>
+<br>
+
+### Arguments
+
+**precision** - (int) this is an optional argument controls how many decimal places the factor generated from time trending is rounded to   
+<br>
+**factor_type** - (type) this is an optional argument controls the type in which the factor is returned 
+
+<br>
+<br>
+
 ```
+import datetime
+from dateutil import relativedelta
+import decimal
 import numpy as np 
 import pandas as pd
 from pyRealEstate import Time_Trending as RTT
@@ -209,4 +266,23 @@ ML_Time_Model_lgbm_Smoothing.Display_Time_Trend()
 ML_Time_Model_lgbm_Smoothing.Adjustment_Rate_Return()
 
 ML_Time_Model_lgbm_Smoothing.Adjustment_Rate_Return(as_pandas = True)
+
+
+# Getting a Time Adjusted Sale Price for a specific property 
+
+end_date = datetime.datetime(month=6, day=30, year=2022)
+sale_date = datetime.datetime(month=7, day=6, year=2021)
+
+Sale_Price = 100000
+
+delta = relativedelta.relativedelta(end_date, sale_date)
+months = delta.months + (delta.years * 12)
+
+time_trend_factors = ML_Time_Model_lgbm_Smoothing.to_dict( 8, float )
+factor = time_trend_factors[months]
+
+time_adjusted_sale_price = Sale_Price * factor
+
+time_adjusted_sale_price
+
 ```
