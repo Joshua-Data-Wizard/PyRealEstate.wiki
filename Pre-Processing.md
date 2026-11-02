@@ -1,86 +1,31 @@
-## Description: 
-When beginning to create a model of any type pre processing is crucial. This module aims at helping in this process by offering several functions to help. 
+# Pre Processing
 
-***
-##  Pandas_Missing_Data(df , Percent_Missing = -1)
-This function accepts a pandas data frame and will return a pandas data frame with all the columns and the percent of missing data that can be found in that column. 
-<br>
-<br>
+Three quick checks of a pandas DataFrame before modeling or a ratio study: which columns have missing values, which
+hold only one value, and which look like IDs.
 
-### Arguments
+```python
+from pyRealEstate import Pre_Processing as pp
 
-**df** - pandas data frame
-
-<br>
-<br>
-
-**Percent_Missing** - is an optional argument that will set a lower bound of what percentage of data needs to be missing in order for it to be returned. For example  if Percent_Missing =25 this would return only the columns with 25% or more of missing data. 
-
-<br>
-<br>
-
-example:
+pp.Pandas_Missing_Data(sales)                       # every column's missing values
+pp.Pandas_Missing_Data(sales, Percent_Missing=0)    # only the columns with at least one missing value
+pp.Constant_In_Data(sales)                          # columns with a single value
+pp.ID_in_Data(sales)                                # columns with a different value in every row
 ```
-from pyRealEstate import Pre_Processing as RPP
 
-# Parcel_Data - is a pandas data frame 
+## `Pandas_Missing_Data(dataf, Percent_Missing=-1)`
 
-RPP.Pandas_Missing_Data(Parcel_Data )
+A table with one row per column of `dataf`: `column_name`, `missing_count` and `percent_missing` (0 to 100). Only the
+columns whose percentage of missing values is greater than `Percent_Missing` are included: the default, -1, includes
+every column; 0 only those with at least one missing value; 20 those missing more than 20%.
 
-RPP.Pandas_Missing_Data(Parcel_Data , Percent_Missing= 25)
+## `Constant_In_Data(dataf, n_unique=1)`
 
-```
-***
-## Constant_In_Data(df , n_unique = 1)
-If a predictor always has the same value in the data set it will not provide any predictive power. This function accepts a data frame and will return all the columns where the value does not change. The function also takes an optional second argument that will allow the method to return all predictors that do not have more unique values then what is set in the optional argument.
+The names of the columns with at most `n_unique` distinct (non-missing) values, in their order in `dataf`. A column
+with a single value can't explain anything in a model. Completely empty columns are always included.
 
-<br>
-<br>
+## `ID_in_Data(dataf)`
 
-### Arguments
+The names of the columns whose values are all different, such as parcel or sale numbers. They identify rows rather
+than describe them, so they are usually left out of a model. A column with any missing value is not included.
 
-**df** - pandas data frame
-
-<br>
-<br>
-
-**n_unique** - is an optional argument that will set the maximum number of unique values for a column to be returned. This argument is defaulted to 1 meaning the column always has the same value (constant). If the value is changed to 3 it would return all the columns where there are only 1, 2, or 3 unique values in the given column.  
-<br>
-
-example:
-```
-from pyRealEstate import Pre_Processing as RPP
-
-# Parcel_Data - is a pandas data frame 
-
-RPP.Pandas_Missing_Data(Parcel_Data )
-
-RPP.Constant_In_Data(Parcel_Data)
-
-RPP.Constant_In_Data(Parcel_Data , n_unique = 3)
-
-```
-***
-## ID_in_Data( dataf )
-If a predictor has a unique value for every observation there is a chance the model would use this as a unique identifier and would lead to a model not really learning patterns in the data. This function given a data frame will return all the columns where they have all unique values potentially causing the column to be a unique identifier.    
-
-<br>
-<br>
-
-### Arguments
-
-**df** - pandas data frame
-
-<br>
-<br>
-
-
-example:
-```
-from pyRealEstate import Pre_Processing as RPP
-
-# Parcel_Data - is a pandas data frame 
-
-RPP.ID_in_Data(Parcel_Data)
-
-```
+All three raise a `TypeError` if `dataf` is not a pandas DataFrame.

@@ -1,347 +1,123 @@
-# This page documents the functions that are available in pyRealEstate to evaluate an AVM's (Automated Valuation Models) Performance 
+# AVM Evaluation Metrics
 
-***
+The statistics that say how well a set of values (an assessment roll, or a model's predictions) matches the market:
+the **level** of valuation, its **uniformity**, and the **accuracy** of each value, with the confidence intervals the
+Standard asks for and a test of the COD against the Standard's range for your property type. Each statistic has its
+own function, and all of them appear together in the [Ratio Study Summary](Ratio-Study-Summary).
 
-## weighted_Mean_Sale_Ratio(sale, appr) 
-This function returns the weighted mean sales ratio where 
-<br>
-<br>
-### Arguments
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-<br>
+```python
+from pyRealEstate import RealEstateMetrics as rem
 
-### Example:
-
-```
-import numpy as np 
-from pyRealEstate import RealEstateMetrics
-
-appr = np.array([25500,57000,39000,90000,51000,93000,49500])
-sale = np.array([75000,150000,90000,180000,90000,150000,75000])
-
-RealEstateMetrics.weighted_Mean_Sale_Ratio(sale, appr)
+y, x = sales["Sale_Price"], sales["Appraised_Value"]   # sale prices first, then appraised values
 ```
 
-***
-## COD(sale, appr)
-COD stands for the coefficient of dispersion and is used to measure horizontal equity in real estate. According to the IAAO in non homogenous areas it is ideal to have this below 15. 
-<br>
-<br>
-### Arguments
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-<br>
+The sale ratio is appraised value ÷ sale price, calculated unrounded, as the Standard does.
 
-### Example:
+## Level: how close are the values to market value?
 
- ```
-import numpy as np 
-from pyRealEstate import RealEstateMetrics
+| Function | What it is | Standard |
+|---|---|---|
+| `rem.Median_Ratio(y, x)` | the middle ratio; with an even count, the average of the two middle ratios | Section 7.1 |
+| `rem.Mean_Ratio(y, x)` | the average ratio | Section 7.2 |
+| `rem.Weighted_Mean_Ratio(y, x)` | total appraised value ÷ total sale price | Section 7.3 |
 
-appr = np.array([25500,57000,39000,90000,51000,93000,49500])
-sale = np.array([75000,150000,90000,180000,90000,150000,75000])
-
-RealEstateMetrics.COD(sale, appr)
-```
-***
-## PRD(sale, appr)
-The PRD stands for Price Related Differential and is used by the IAAO to measure vertical equity. According to IAAO standards, it is ideal to have this metric between .97 and 1.03. 
-<br>
-<br>
-### Arguments
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-<br>
-
-### Example:
-
- ```
-import numpy as np 
-from pyRealEstate import RealEstateMetrics
-
-appr = np.array([25500,57000,39000,90000,51000,93000,49500])
-sale = np.array([75000,150000,90000,180000,90000,150000,75000])
-
-RealEstateMetrics.PRD(sale, appr)
+```python
+rem.Median_Ratio([100_000] * 5, [82_000, 92_000, 99_000, 105_000, 115_000])   # 0.99, the Standard's example
 ```
 
-***
-## PRB(sale, appr)
-The PRB stands for Price Related Bias and is used by the IAAO to measure vertical equity. This function returns the PRB value if it is statistically significant at the 95% confidence level.  
-<br>
-<br>
-### Arguments
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-<br>
+The **median** is the Standard's preferred measure of level: "the generally preferred measure of central tendency for
+evaluating overall valuation level" (Section 7.1). The mean is pulled by extreme ratios (Section 7.4), and the
+weighted mean gives each dollar, not each sale, equal weight. For the Standard's 54 example sales: median 0.8678, mean
+0.8938, weighted mean 0.9003 (Table 10.2). (`weighted_Mean_Sale_Ratio` is the weighted mean's old name: it still works,
+warns, and will be removed in 0.4.0.)
 
-### Example:
+## Uniformity: how consistent are the values?
 
- ```
-import numpy as np 
-from pyRealEstate import RealEstateMetrics
-
-appr = np.array([25500,57000,39000,90000,51000,93000,49500])
-sale = np.array([75000,150000,90000,180000,90000,150000,75000])
-
-RealEstateMetrics.PRB(sale, appr)
+```python
+rem.COD(y, x)                              # coefficient of dispersion, in percent (Section 8.1.1)
+rem.Coefficient_of_Concentration(y, x)     # % of ratios within ±15% of the median (Section 8.1.3)
+rem.Coefficient_of_Concentration(y, x, within=10)
 ```
 
-
-***
-## PRB_Lower (sale, appr)
-The PRB stands for Price Related Bias and is used by the IAAO to measure vertical equity. This functions returns the lower limit of the confidence interval for the coefficient of the regression model created for the PRB. NOTE if the confidence interval contains zero then we know that PRB is not statistically significant.
-<br>
-<br>
-### Arguments
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-<br>
-
-### Example:
-
- ```
-import numpy as np 
-from pyRealEstate import RealEstateMetrics
-
-appr = np.array([25500,57000,39000,90000,51000,93000,49500])
-sale = np.array([75000,150000,90000,180000,90000,150000,75000])
-
-RealEstateMetrics.PRB_Lower(sale, appr)
+```text
+COD = 100 × average( |ratio − median ratio| ) ÷ median ratio
+coefficient of concentration = % of ratios from median × (1 − within/100) to median × (1 + within/100)
 ```
 
-***
-## PRB_Upper (sale, appr)
-The PRB stands for Price Related Bias and is used by the IAAO to measure vertical equity. This function returns the upper limit of the confidence interval for the coefficient of the regression model created for the PRB. NOTE if the confidence interval contains zero then we know that PRB is not statistically significant.
-<br>
-<br>
-### Arguments
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-<br>
+A lower COD means more uniform values. The coefficient of concentration counts how many ratios are close to the median
+(the window is relative to the median, so the count doesn't depend on the overall level).
 
-### Example:
+## Confidence intervals (Appendix D)
 
- ```
-import numpy as np 
-from pyRealEstate import RealEstateMetrics
+A statistic from a sample is a point estimate; the Standard asks for a confidence interval before concluding that a
+level or a COD is out of compliance.
 
-appr = np.array([25500,57000,39000,90000,51000,93000,49500])
-sale = np.array([75000,150000,90000,180000,90000,150000,75000])
-
-RealEstateMetrics.PRB_Upper(sale, appr)
+```python
+rem.Median_Ratio_Lower(y, x), rem.Median_Ratio_Upper(y, x)     # 90% by default
+rem.Mean_Ratio_Lower(y, x), rem.Mean_Ratio_Upper(y, x)
+rem.Weighted_Mean_Lower(y, x), rem.Weighted_Mean_Upper(y, x)
+rem.COD_Lower(y, x, confidence_level=0.95), rem.COD_Upper(y, x, confidence_level=0.95)
 ```
 
-***
-## PRB_Conclusion (sale, appr)
-The PRB stands for Price Related Bias and is used by the IAAO to measure vertical equity. It is accepted practice to consider a model passing based on the PRB if the regression coefficient is not statistically significant at 95% confidence level or if the coefficient is statistically significant and between -.05 and .05. Otherwise the model is considered to fail the PRB. One can say that a model fails if the coefficient is greater then .05 or less then -.05 and is found to be statistically significant at the 95% confidence level. This function gives you the direct conclusion.     
+| Interval | Method | Needs |
+|---|---|---|
+| Median | D.2 (ranks counted out from the median) above 30 sales; D.4 (binomial, calculated, not copied from the tables) up to 30 | 5 sales at 90% (6 at 95%) |
+| Mean | D.1: Student's t | 2 sales |
+| Weighted mean | D.3 | 2 sales |
+| COD | D.6 (Bonett and Seier), z, or t below 30 sales | 5 sales |
 
-<br>
-<br>
+When an interval can't be calculated, it is NaN with a warning that says why. Two cautions, in the docstrings in full:
+two steps of the Standard's printed D.6 formula contain misprints, which the library corrects; and the weighted mean's
+interval is a large-sample formula, too narrow for small samples (in simulations it held the true value only 85–88% of
+the time with 16 or fewer sales).
 
-### Arguments
+## Does the COD meet the Standard? (Section 11.2, Appendix D.8)
 
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-<br>
-Example:
-
- ```
-import numpy as np 
-from pyRealEstate import RealEstateMetrics
-
-appr = np.array([25500,57000,39000,90000,51000,93000,49500])
-sale = np.array([75000,150000,90000,180000,90000,150000,75000])
-
-RealEstateMetrics.PRB_Conclusion (sale, appr)
+```python
+rem.COD_Conclusion(y, x, "residential")                 # 'PASS' or 'FAIL' (Table 11.1: 5.0 to 15.0)
+rem.COD_Conclusion(y, x, (5.0, 12.0))                   # against your own local standard
+rem.COD_Conclusion(y, x, "vacant land", method="tolerance")
+rem.COD_Cutoff(y, x, "residential")                     # D.8's tolerance-adjusted maximum
 ```
 
+- **The interval test (the default):** 'FAIL' when the COD's whole confidence interval lies above the range's maximum
+  (one-sided at `confidence_level=0.95`, which is the lower limit of the 90% interval).
+- **The tolerance test** (`method="tolerance"`, Appendix D.8): 'FAIL' when the COD is above the maximum times a
+  tolerance factor, TF = √(χ²(level, n−1) / (n−1)). It is the Standard's simple spreadsheet method; in simulations it
+  rejected 12–15% of samples whose true COD was exactly the maximum when 5% of the ratios were untrimmed outliers, while
+  the interval test stayed near 5%.
+- A COD **below** the range is not a failure, but the Standard calls it "a diagnostic warning" (Section 11.2.5), for
+  example of sales chasing, so the function warns.
 
-***
-## DOR_SUMMARY_Statistics(sale, appr)
-When approving values the DOR considers weighted Mean, COD, PRD and PRB. This function will quickly generate all of these metrics as well as provide warnings to values of these metrics that the DOR might be concerned about.      
+The property types and their ranges are listed on the [Ratio Study Summary](Ratio-Study-Summary#property-types) page.
 
-<br>
-<br>
+## Accuracy: how close is each value to its sale price?
 
-### Arguments
-
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-<br>
-
-### Example:
-
- ```
-import numpy as np 
-from pyRealEstate import RealEstateMetrics
-
-appr = np.array([25500,57000,39000,90000,51000,93000,49500])
-sale = np.array([75000,150000,90000,180000,90000,150000,75000])
-
-RealEstateMetrics.DOR_SUMMARY_Statistics(sale, appr)
+```python
+rem.MAPE(y, x)                 # mean absolute percentage error
+rem.MdAPE(y, x)                # median absolute percentage error
+rem.PE(y, x)                   # PE10: % of sales appraised within ±10% of their sale price
+rem.PE(y, x, within=20)        # PE20
+rem.RMSE(y, x)                 # root mean squared error, in dollars
+rem.R_Squared(y, x)            # 1 − SSE / SST of the values as predictions of the prices
 ```
 
-***
-## VEI(sale, appr, confidence_level = 0.90, Sales_Ratio_Accuracy = 3 , show_plot = False )
-This function creates four outputs 
-- a pandas data frame in which the raw sale ratio , rounded sale ratio, market proxy value and the market group for the VEI calculation are attached to the sales themself
-- a pandas data frame of the median information and confidence intervals for the groups created to calculate the VEI 
-- a Numpy float of the VEI score 
-- a Numpy float of the vertical equity significance, if the Confidence interval for the first and last group overlap this score will return 0
-
-If you would like to visually see the boxplots from the VEI score you can set show_plot to True    
-
-<br>
-<br>
-
-### Arguments
-
-**sale** - the parcel sales 
-<br>
-**appr** - the appraised parcel values 
-<br>
-**confidence_level** - the confidence level used in creating the upper and lower bounds for the groups created in the VEI 
-<br>
-**Sales_Ratio_Accuracy** - When calculating the Sales Ratio how many decimal places to use 
-<br>
-**show_plot** - Generate a boxplot of the market value groups.
-<br>
-<br>
-
-### Example:
-
- ```
-import numpy as np 
-import pandas as pd
-from pyRealEstate import RealEstateMetrics
-
-Appr_Value = [240000
-,144000
-,392000
-,199200
-,340800
-,472000
-,336000
-,284800
-,436000
-,191200
-,225000
-,194000
-,481600
-,338400
-,164800
-,252800
-,945000
-,280000
-,407000
-,423000
-,306800
-,236800
-,361000
-,290400
-,235200
-,415000
-,381000
-,380000
-,875000
-,680000
-,329000
-,457000
-,516000
-,295200
-,580000
-,840000
-,640000
-,660000
-,354000
-,800000
-,390000
-,800000
-,469000
-,1000000
-,920000
-,527000
-,800000
-,786000
-,496000
-,1000000
-,320000
-,960000
-,952000
-,327200]
-Sale_Amount = [690000
-,296250
-,787500
-,372000
-,574500
-,795000
-,559500
-,465000
-,693600
-,298500
-,350000
-,295000
-,732000
-,495000
-,237000
-,352500
-,1289000
-,379000
-,540000
-,560000
-,390000
-,300000
-,450000
-,345000
-,277500
-,485000
-,442000
-,435000
-,998000
-,772500
-,365000
-,487000
-,547500
-,300000
-,580000
-,840000
-,622500
-,637500
-,340000
-,750000
-,352500
-,705000
-,410000
-,859500
-,787500
-,440000
-,648000
-,630000
-,388500
-,765000
-,243750
-,720000
-,705000
-,240000]
-
-Appraisal_data = pd.DataFrame({'Appr_Value':Appr_Value,'Sale_Amount':Sale_Amount})
-Sale_Ratio_Data, Group_Data , VEI_Score , VEI_Sig =  RealEstateMetrics.VEI(Appraisal_data['Appr_Value'],Appraisal_data['Sale_Amount'], show_plot = True)
+```text
+error of a sale = 100 × |appraised value − sale price| ÷ sale price
+MAPE = average error          MdAPE = median error
+PE10 = % of sales whose error is 10 or less
 ```
+
+- The **MAPE** and **MdAPE** are named in Section 8.1.3 as "measures of accuracy of predictive models", without a
+  formula; these are their usual definitions. The MdAPE is "less susceptible to outliers", and Section 8.1.1 notes that
+  "the typical percentage error is not the COD but is expressed by the median absolute percentage error statistic".
+- **PE10 and PE20** come from testing AVMs, not from the Standard: they are the coefficient of concentration taken
+  around 100% (the sale price) instead of the median.
+- These four measure the **level and the uniformity together**: at a median ratio of 0.87, even perfectly uniform
+  values have a MAPE of 13%. Where values are set at a legal level other than market value, use the COD for uniformity.
+- **RMSE and R²** are not in the Standard. They work in squared dollars, so the most expensive sales dominate them: one
+  mis-valued \$5,000,000 sale among 500 \$300,000 homes about doubles the RMSE. The
+  [Metric Stability Check](Metric-Stability-Check) shows how much they depend on a few sales.
+
+A value exactly on an edge (an appraisal exactly 10% above its sale price) counts as within: the library compares to
+10 decimals, because in floating point |1.1 − 1| is 0.10000000000000009.
